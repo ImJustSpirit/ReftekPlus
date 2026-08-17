@@ -122,7 +122,7 @@
         box-shadow: var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-color);
     }
 
-    section .data {
+    section .data, #dataSection {
         overflow: scroll;
     }
     
@@ -130,6 +130,9 @@
 
 .angles {
     grid-area: 1 / 1 / 2 / 2;
+}
+.angles.no-outfit {
+    grid-area: 1 / 1 / 2 / 3;
 }
 
 .outfits {
@@ -163,7 +166,7 @@ h3 {
     font-family: var(--font);
     padding: 5px;
     font-size: 20px;
-    letter-spacing: 2px;;
+    letter-spacing: 2px;
     border-bottom: 1px solid;
     text-transform: uppercase;
 }
@@ -187,7 +190,7 @@ h5 {
 #title {
     display: flex;
     justify-content: center;
-
+    word-break: break-all;
 }
 
 ul {
@@ -201,17 +204,22 @@ ul {
 }
 
 #title img {
-    padding: 10px;;
+    padding: 10px;
 }
-.selector {
+.selector, .selector2 {
     display: flex;
     width: 100%;
-    font-size: 18px;
     padding: 20px;
     color: inherit;
-    text-decoration: none;
     justify-content: space-between;
     box-sizing: border-box;
+}
+.selector {
+    font-size: 18px;
+    text-decoration: none;
+}
+.selector2 {
+    padding: 10px 20px;
 }
 
 .preview {
@@ -237,15 +245,15 @@ img.bg::before {
     font-family: var(--font);
 }
 
-.selector button {
+.selector button, .selector2 button {
     display: block;
 }
 
-.selector button:hover {
+.selector button:hover, .selector2 button:hover {
     transform: scale(1.1);
 }
 
-.selector button:active {
+.selector button:active, .selector2 button:active {
     transform: scale(0.9);
 }
 
@@ -315,7 +323,7 @@ button:active {
     color: white;
 }
 
-.selector button {
+.selector button, .selector2 button {
     background-color: var(--primary);
     color: var(--bg);
     border: 0;
