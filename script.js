@@ -312,12 +312,14 @@ function spawnInThings(init) {
 				newColorRow.appendChild(newColorCopy);
 			}
 			newColorRow.id = "colorRow";
-			if (typeof characters[charIndex].colors[i][2] === "number") {
-				newColorRow.classList.add(`outfit-${characters[charIndex].colors[i][2]}`);
-			} else if (typeof characters[charIndex].colors[i][2] !== "undefined") {
-				newColorRow.classList.add(`outfit-${characters[charIndex].outfits.findIndex((a)=>a[0]==characters[charIndex].colors[i][2])}`);
+			const colorOutfits = characters[charIndex].colors[i][2];
+			if (typeof colorOutfits === "undefined") {
+				newColorRow.classList.add("outfit-all");
 			} else {
-				newColorRow.classList.add(`outfit-all`);
+				(Array.isArray(colorOutfits) ? colorOutfits : [colorOutfits]).forEach((o) => {
+					const idx = typeof o === "number" ? o : characters[charIndex].outfits.findIndex((a) => a[0] == o);
+					newColorRow.classList.add(`outfit-${idx}`);
+				});
 			}
 			colorTable.appendChild(newColorRow);
 		}
@@ -333,7 +335,7 @@ preloadEverything();
 spawnInThings(true);
 
 const createdUsingMessage = document.createElement("h6");
-createdUsingMessage.innerHTML = "<a href='https://github.com/imjustspirit/reftekplus'>Created using Reftek+ (0.1)</a>"
+createdUsingMessage.innerHTML = "<a href='https://github.com/imjustspirit/reftekplus'>Created using Reftek+ (0.2)</a>"
 dataSection.appendChild(createdUsingMessage)
 
 function updateImages() {
