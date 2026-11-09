@@ -83,7 +83,7 @@ function preloadEverything() {
 			for (let i = 0; i < characters[c].angles.length; i++) {
 				preload(characters[c].angles[i][1]);
 				for (let j = 1; j < characters[c].angleToggles.length; j++) {
-					preload(`${(characters[c].angles[i][1]).slice(0, -4)}_${characters[c].angleToggles[j]}.png`);
+					preload(`${(characters[c].angles[i][1]).split(/\.(?=[^.]*$)/)[0]}_${characters[c].angleToggles[j]}${(characters[charIndex].angles[characters[charIndex].angleIndex][1]).slice((characters[charIndex].angles[characters[charIndex].angleIndex][1]).lastIndexOf("."))}`);
 				}
 			}
 			if (showOutfits) {
@@ -335,7 +335,7 @@ preloadEverything();
 spawnInThings(true);
 
 const createdUsingMessage = document.createElement("h6");
-createdUsingMessage.innerHTML = "<a href='https://github.com/imjustspirit/reftekplus'>Created using Reftek+ (0.2)</a>"
+createdUsingMessage.innerHTML = "<a href='https://github.com/imjustspirit/reftekplus'>Created using Reftek+ (0.3)</a>"
 dataSection.appendChild(createdUsingMessage)
 
 function updateImages() {
@@ -343,7 +343,7 @@ function updateImages() {
 	if (characters[charIndex].angleToggleIndex == 0) {
 		anglePic.style.backgroundImage = `url(${characters[charIndex].angles[characters[charIndex].angleIndex][1]})`;
 	} else {
-		anglePic.style.backgroundImage = `url(${(characters[charIndex].angles[characters[charIndex].angleIndex][1]).slice(0, -4)}_${characters[charIndex].angleToggles[characters[charIndex].angleToggleIndex]}.png)`;
+		anglePic.style.backgroundImage = `url(${(characters[charIndex].angles[characters[charIndex].angleIndex][1]).split(/\.(?=[^.]*$)/)[0]}_${characters[charIndex].angleToggles[characters[charIndex].angleToggleIndex]}${(characters[charIndex].angles[characters[charIndex].angleIndex][1]).slice((characters[charIndex].angles[characters[charIndex].angleIndex][1]).lastIndexOf("."))})`;
 	}
 	angleTxt.innerText = characters[charIndex].angles[characters[charIndex].angleIndex][0];
 	if (characters[charIndex].outfits.length > 0) {
