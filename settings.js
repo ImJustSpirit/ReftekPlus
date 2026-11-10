@@ -1,6 +1,5 @@
 // HELLO! This is the file you are supposed to edit to play with the refsheet.
 
-// TITLES
 // If you don't want the headers to appear, just leave each one as "". The fourth header controls the toggle switch's title
 const headers = [
     "Angles",
@@ -9,8 +8,27 @@ const headers = [
     "Hide"
 ]
 
-// CHARACTERS
-// Add as many characters as you want, separated by curly brackets. All characters must have at least the following parameters: title, angles
+// Character Layout
+//     title:         REQUIRED
+//     angles:        REQUIRED
+//     angleToggles:  Needs more than one value to appear. To add the corresponding variants, upload images with "_[name of the toggle]" appended to their filename.
+//     outfits:
+//     info:
+//     colors:
+
+// For title,                 title: ["t", "{titleText}"]
+// For no title,              title: ["n"]
+// For image titles,          title: ["i", "{imageURL}"]
+
+// For angles/outfits,         ["{imageTitle}", "{imageURL}"]
+
+// For headings,              ["{headingText}", "h"]
+// For unordered list,        ["{headingText}", "l" [{listValues}]]
+// For notes,                 ["{noteText}", "n"]
+// For colors,                ["{hexCode}", "{text}"]
+// For colors by outfit,       ["{hexCode}", "{text}", "{outfitTitle}"]
+// For colors by outfit array, ["{hexCode}", "{text}", ["{outfitTitle}", "{outfitTitle}"]]
+
 const characters = [
 	// Add characters here
 ]
