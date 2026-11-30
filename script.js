@@ -100,10 +100,36 @@ function changeAngleToggle(val) {
 	updateImages();
 }
 
+// URL hash for a character: optional `id` in settings, else the text title, else its number
+function charSlug(i) {
+	const c = characters[i];
+	let name = c.id;
+	if (!name && c.title[0] == "t") name = c.title[1];
+	if (!name) return String(i + 1);
+	return name.trim().replace(/\s+/g, "-");
+}
+
+function charFromHash() {
+	let hash = "";
+	try { hash = decodeURIComponent(location.hash.slice(1)); } catch (e) { hash = location.hash.slice(1); }
+	hash = hash.trim().replace(/\s+/g, "-").toLowerCase();
+	if (!hash) return -1;
+	for (let i = 0; i < characters.length; i++) {
+		if (charSlug(i).toLowerCase() == hash) return i;
+	}
+	return -1;
+}
+
 function changeCharacter(val) {
 	charIndex = val;
+	history.replaceState(null, "", "#" + encodeURIComponent(charSlug(charIndex)));
 	spawnInThings(false);
 }
+
+window.addEventListener("hashchange", function() {
+	const i = charFromHash();
+	if (i != -1 && i != charIndex) changeCharacter(i);
+});
 
 function spawnInThings(init) {
 	updateImages();
@@ -331,11 +357,12 @@ function spawnInThings(init) {
 }
 
 setupCharacters();
+if (charFromHash() != -1) charIndex = charFromHash();
 preloadEverything();
 spawnInThings(true);
 
 const createdUsingMessage = document.createElement("h6");
-createdUsingMessage.innerHTML = "<a href='https://github.com/imjustspirit/reftekplus'>Created using Reftek+ (0.3)</a>"
+createdUsingMessage.innerHTML = "<a href='https://github.com/imjustspirit/reftekplus'>Created using Reftek+ (0.4)</a>"
 dataSection.appendChild(createdUsingMessage)
 
 function updateImages() {
