@@ -8,6 +8,11 @@ const headers = [
     "Hide"
 ]
 
+const barLength = 25;        // Sets how many squares long any percentage bars are.
+const showPercentage = true; // If percentage is shown
+const percentageLeft = "[";  // Decoration left of percentage
+const percentageRight = "]"; // Decoration right of percentage
+
 // Character Layout
 //     title:         REQUIRED
 //     angles:        REQUIRED

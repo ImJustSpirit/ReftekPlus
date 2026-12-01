@@ -271,18 +271,18 @@ function spawnInThings(init) {
 			const newInfoDesc = document.createElement("td");
 			const newInfoSlider = document.createElement("div");
 			newInfoSlider.classList.add("slider");
-			const newSliderValue = (characters[charIndex].info[i][1] / 4);
-			for (let i = 0.49; i < newSliderValue; i++) {
+			const newSliderValue = (characters[charIndex].info[i][1] / (100/barLength));
+			for (let i = 0.5; i <= newSliderValue; i++) {
 				const newSliderBlock = document.createElement("block")
 				newSliderBlock.classList.add("block", "full");
 				newInfoSlider.appendChild(newSliderBlock);
 			}
-			for (let i = newInfoSlider.childElementCount; i < 25; i++) {
+			for (let i = newInfoSlider.childElementCount; i < barLength; i++) {
 				const newSliderBlock = document.createElement("block")
 				newSliderBlock.classList.add("block");
 				newInfoSlider.appendChild(newSliderBlock);
 			}
-			newInfoSlider.appendChild(document.createTextNode("[" + characters[charIndex].info[i][1] + "%]"));
+			if (showPercentage) { newInfoSlider.appendChild(document.createTextNode(percentageLeft + characters[charIndex].info[i][0] + "%" + percentageRight)); }
 			newInfoDesc.appendChild(newInfoSlider);
 			newInfoRow.appendChild(newInfoType);
 			newInfoRow.appendChild(newInfoDesc);
@@ -293,18 +293,18 @@ function spawnInThings(init) {
 			newInfoDesc.colSpan = 2;
 			const newInfoSlider = document.createElement("div");
 			newInfoSlider.classList.add("slider");
-			const newSliderValue = (characters[charIndex].info[i][0] / 4);
-			for (let i = 0.49; i < newSliderValue; i++) {
+			const newSliderValue = (characters[charIndex].info[i][0] / (100/barLength));
+			for (let i = 0.50; i <= newSliderValue; i++) {
 				const newSliderBlock = document.createElement("block")
 				newSliderBlock.classList.add("block", "full");
 				newInfoSlider.appendChild(newSliderBlock);
 			}
-			for (let i = newInfoSlider.childElementCount; i < 25; i++) {
+			for (let i = newInfoSlider.childElementCount; i < barLength; i++) {
 				const newSliderBlock = document.createElement("block")
 				newSliderBlock.classList.add("block");
 				newInfoSlider.appendChild(newSliderBlock);
 			}
-			newInfoSlider.appendChild(document.createTextNode("[" + characters[charIndex].info[i][0] + "%]"));
+			if (showPercentage) { newInfoSlider.appendChild(document.createTextNode(percentageLeft + characters[charIndex].info[i][0] + "%" + percentageRight)); }
 			newInfoDesc.appendChild(newInfoSlider);
 			newInfoRow.appendChild(newInfoDesc);
 			infoTable.appendChild(newInfoRow);
@@ -418,7 +418,7 @@ preloadEverything();
 spawnInThings(true);
 
 const createdUsingMessage = document.createElement("h6");
-createdUsingMessage.innerHTML = "<a href='https://github.com/imjustspirit/reftekplus'>Created using Reftek+ (0.5)</a>"
+createdUsingMessage.innerHTML = "<a href='https://github.com/imjustspirit/reftekplus'>Created using Reftek+ (0.6)</a>"
 dataSection.appendChild(createdUsingMessage)
 
 function updateImages() {
