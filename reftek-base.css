@@ -361,3 +361,22 @@ h6 a:hover {
     width: 10px;
     height: 10px;
 }
+
+.slider {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, 1rem) 1.4rem;
+    column-gap: var(--border);
+    justify-content: center;
+}
+
+.block {
+    height: 0.8rem;
+    width: 0.8rem;
+    border: var(--border) solid var(--primary);
+    border-radius: var(--radius);
+    box-shadow: inset 0 0 0 2px var(--bg), calc(var(--shadow-x)/2) calc(var(--shadow-y)/2) var(--shadow-blur) var(--shadow-color); 
+}
+
+.full {
+    background-color: var(--primary);
+}

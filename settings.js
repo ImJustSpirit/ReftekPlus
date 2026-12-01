@@ -16,18 +16,21 @@ const headers = [
 //     info:
 //     colors:
 
-// For title,                 title: ["t", "{titleText}"]
-// For no title,              title: ["n"]
-// For image titles,          title: ["i", "{imageURL}"]
+// For title,                  title: ["t", "{titleText}"]
+// For no title,               title: ["n"]
+// For image titles,           title: ["i", "{imageURL}"]
 
 // For angles/outfits,         ["{imageTitle}", "{imageURL}"]
 
-// For headings,              ["{headingText}", "h"]
-// For unordered list,        ["{headingText}", "l" [{listValues}]]
-// For notes,                 ["{noteText}", "n"]
-// For colors,                ["{hexCode}", "{text}"]
+// For headings,               ["{headingText}", "h"]
+// For unordered list,         ["{headingText}", "l" [{listValues}]]
+// For notes,                  ["{noteText}", "n"]
+// For colors,                 ["{hexCode}", "{text}"]
 // For colors by outfit,       ["{hexCode}", "{text}", "{outfitTitle}"]
 // For colors by outfit array, ["{hexCode}", "{text}", ["{outfitTitle}", "{outfitTitle}"]]
+// For centered notes,         ["{noteText}", "c"]
+// For percentage bars,        [{percentage}, "b"],
+// For named percentage bars,  ["{headingText}", {percentage}, "s"],
 
 const characters = [
 	// Add characters here

@@ -252,6 +252,62 @@ function spawnInThings(init) {
 			td.colSpan = 2;
 			tr.appendChild(td);
 			infoTable.appendChild(tr);
+		} else if (characters[charIndex].info[i][1] == "c") {
+			const tr = document.createElement("tr");
+			const th = document.createElement("th");
+			th.innerText = characters[charIndex].info[i][0];
+			th.colSpan = 2;
+			th.style.textAlign = "center";
+			th.style.borderBottom = 0;
+			th.style.borderRight = "1px dotted";
+			tr.appendChild(th);
+			infoTable.appendChild(tr);
+		} else if (characters[charIndex].info[i][2] == "s") {
+			const newInfoRow = document.createElement("tr");
+			const newInfoType = document.createElement("th");
+			const newInfoTypeContent = document.createTextNode(characters[charIndex].info[i][0]);
+			newInfoType.classList.add("rowfit");
+			newInfoType.appendChild(newInfoTypeContent);
+			const newInfoDesc = document.createElement("td");
+			const newInfoSlider = document.createElement("div");
+			newInfoSlider.classList.add("slider");
+			const newSliderValue = (characters[charIndex].info[i][1] / 4);
+			for (let i = 0.49; i < newSliderValue; i++) {
+				const newSliderBlock = document.createElement("block")
+				newSliderBlock.classList.add("block", "full");
+				newInfoSlider.appendChild(newSliderBlock);
+			}
+			for (let i = newInfoSlider.childElementCount; i < 25; i++) {
+				const newSliderBlock = document.createElement("block")
+				newSliderBlock.classList.add("block");
+				newInfoSlider.appendChild(newSliderBlock);
+			}
+			newInfoSlider.appendChild(document.createTextNode("[" + characters[charIndex].info[i][1] + "%]"));
+			newInfoDesc.appendChild(newInfoSlider);
+			newInfoRow.appendChild(newInfoType);
+			newInfoRow.appendChild(newInfoDesc);
+			infoTable.appendChild(newInfoRow);
+		} else if (characters[charIndex].info[i][1] == "b") {
+			const newInfoRow = document.createElement("tr");
+			const newInfoDesc = document.createElement("td");
+			newInfoDesc.colSpan = 2;
+			const newInfoSlider = document.createElement("div");
+			newInfoSlider.classList.add("slider");
+			const newSliderValue = (characters[charIndex].info[i][0] / 4);
+			for (let i = 0.49; i < newSliderValue; i++) {
+				const newSliderBlock = document.createElement("block")
+				newSliderBlock.classList.add("block", "full");
+				newInfoSlider.appendChild(newSliderBlock);
+			}
+			for (let i = newInfoSlider.childElementCount; i < 25; i++) {
+				const newSliderBlock = document.createElement("block")
+				newSliderBlock.classList.add("block");
+				newInfoSlider.appendChild(newSliderBlock);
+			}
+			newInfoSlider.appendChild(document.createTextNode("[" + characters[charIndex].info[i][0] + "%]"));
+			newInfoDesc.appendChild(newInfoSlider);
+			newInfoRow.appendChild(newInfoDesc);
+			infoTable.appendChild(newInfoRow);
 		} else {
 			const newInfoRow = document.createElement("tr");
 			const newInfoType = document.createElement("th");
@@ -362,7 +418,7 @@ preloadEverything();
 spawnInThings(true);
 
 const createdUsingMessage = document.createElement("h6");
-createdUsingMessage.innerHTML = "<a href='https://github.com/imjustspirit/reftekplus'>Created using Reftek+ (0.4)</a>"
+createdUsingMessage.innerHTML = "<a href='https://github.com/imjustspirit/reftekplus'>Created using Reftek+ (0.5)</a>"
 dataSection.appendChild(createdUsingMessage)
 
 function updateImages() {
