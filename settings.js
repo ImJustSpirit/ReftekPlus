@@ -27,6 +27,8 @@ const percentageRight = "]"; // Decoration right of percentage
 
 // For angles/outfits,         ["{imageTitle}", "{imageURL}"]
 
+// For profiles,               ["p", "{profileTitle}", [{normalInfoBlocks}]]
+// For image profile covers,   ["i", "{imageURL}", [{normalInfoBlocks}]]
 // For headings,               ["{headingText}", "h"]
 // For unordered list,         ["{headingText}", "l" [{listValues}]]
 // For notes,                  ["{noteText}", "n"]

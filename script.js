@@ -15,6 +15,7 @@ const angleFormInner = angleForm.innerHTML
 const outfitPic = document.getElementById("outfitguy")
 const angleTxt = document.getElementById("anglesText")
 const outfitTxt = document.getElementById("outfitsText")
+const profilesTxt = document.getElementById("profilesText")
 const angleSel = document.getElementById("angleSelector")
 const outfitSel = document.getElementById("outfitSelector")
 const charSel = document.getElementById("charSelector")
@@ -51,6 +52,7 @@ function setupCharacters() {
 		characters[c].angleIndex = 0;
 		characters[c].angleToggleIndex = 0;
 		characters[c].outfitIndex = 0;
+		characters[c].profileIndex = 0;
 		if (typeof characters[c].angleToggles === "undefined") {
 			characters[c].angleToggles = [""]
 		}
@@ -220,106 +222,238 @@ function spawnInThings(init) {
 	} else {
 		document.getElementById("outfitsSection").style.display = "none";
 	}
-	for (let i = 0; i < (characters[charIndex].info.length); i++) {
-		if (characters[charIndex].info[i][1] == "h") {
-			const newRow = document.createElement("tr");
-			const newHeading = document.createElement("td");
-			newHeading.colSpan = 2;
-			newHeading.classList.add("tableSeparator")
-			const newHeadingContent = document.createTextNode(characters[charIndex].info[i][0]);
-			newHeading.appendChild(newHeadingContent);
-			newRow.appendChild(newHeading);
-			infoTable.appendChild(newRow);
-		} else if (characters[charIndex].info[i][1] == "l") {
-			const tr = document.createElement("tr");
-			const th = document.createElement("th");
-			th.innerText = characters[charIndex].info[i][0];
-			tr.appendChild(th);
-			const td = document.createElement("td");
-			const list = document.createElement("ul");
-			for (let j = 0; j < characters[charIndex].info[i][2].length; j++) {
-				const listItem = document.createElement("li");
-				listItem.innerText = characters[charIndex].info[i][2][j];
-				list.appendChild(listItem);
-			}
-			td.appendChild(list);
-			tr.appendChild(td);
-			infoTable.appendChild(tr);
-		} else if (characters[charIndex].info[i][1] == "n") {
-			const tr = document.createElement("tr");
-			const td = document.createElement("td");
-			td.innerText = characters[charIndex].info[i][0];
-			td.colSpan = 2;
-			tr.appendChild(td);
-			infoTable.appendChild(tr);
-		} else if (characters[charIndex].info[i][1] == "c") {
-			const tr = document.createElement("tr");
-			const th = document.createElement("th");
-			th.innerText = characters[charIndex].info[i][0];
-			th.colSpan = 2;
-			th.style.textAlign = "center";
-			th.style.borderBottom = 0;
-			th.style.borderRight = "1px dotted";
-			tr.appendChild(th);
-			infoTable.appendChild(tr);
-		} else if (characters[charIndex].info[i][2] == "s") {
-			const newInfoRow = document.createElement("tr");
-			const newInfoType = document.createElement("th");
-			const newInfoTypeContent = document.createTextNode(characters[charIndex].info[i][0]);
-			newInfoType.classList.add("rowfit");
-			newInfoType.appendChild(newInfoTypeContent);
-			const newInfoDesc = document.createElement("td");
-			const newInfoSlider = document.createElement("div");
-			newInfoSlider.classList.add("slider");
-			const newSliderValue = (characters[charIndex].info[i][1] / (100/barLength));
-			for (let i = 0.5; i <= newSliderValue; i++) {
-				const newSliderBlock = document.createElement("block")
-				newSliderBlock.classList.add("block", "full");
-				newInfoSlider.appendChild(newSliderBlock);
-			}
-			for (let i = newInfoSlider.childElementCount; i < barLength; i++) {
-				const newSliderBlock = document.createElement("block")
-				newSliderBlock.classList.add("block");
-				newInfoSlider.appendChild(newSliderBlock);
-			}
-			if (showPercentage) { newInfoSlider.appendChild(document.createTextNode(percentageLeft + characters[charIndex].info[i][0] + "%" + percentageRight)); }
-			newInfoDesc.appendChild(newInfoSlider);
-			newInfoRow.appendChild(newInfoType);
-			newInfoRow.appendChild(newInfoDesc);
-			infoTable.appendChild(newInfoRow);
-		} else if (characters[charIndex].info[i][1] == "b") {
-			const newInfoRow = document.createElement("tr");
-			const newInfoDesc = document.createElement("td");
-			newInfoDesc.colSpan = 2;
-			const newInfoSlider = document.createElement("div");
-			newInfoSlider.classList.add("slider");
-			const newSliderValue = (characters[charIndex].info[i][0] / (100/barLength));
-			for (let i = 0.50; i <= newSliderValue; i++) {
-				const newSliderBlock = document.createElement("block")
-				newSliderBlock.classList.add("block", "full");
-				newInfoSlider.appendChild(newSliderBlock);
-			}
-			for (let i = newInfoSlider.childElementCount; i < barLength; i++) {
-				const newSliderBlock = document.createElement("block")
-				newSliderBlock.classList.add("block");
-				newInfoSlider.appendChild(newSliderBlock);
-			}
-			if (showPercentage) { newInfoSlider.appendChild(document.createTextNode(percentageLeft + characters[charIndex].info[i][0] + "%" + percentageRight)); }
-			newInfoDesc.appendChild(newInfoSlider);
-			newInfoRow.appendChild(newInfoDesc);
-			infoTable.appendChild(newInfoRow);
+	if (characters[charIndex].info[characters[charIndex].profileIndex][0] == "p") {
+		document.getElementById("profileSelector").style.display = "";
+		profilesTxt.innerText = characters[charIndex].info[characters[charIndex].profileIndex][1];
+		if (characters[charIndex].info.length == 1) {
+			document.getElementById("btn7").style.display = "none";
+			document.getElementById("btn8").style.display = "none";
+			outfitSel.classList.add("single-item")
 		} else {
-			const newInfoRow = document.createElement("tr");
-			const newInfoType = document.createElement("th");
-			const newInfoTypeContent = document.createTextNode(characters[charIndex].info[i][0]);
-			newInfoType.classList.add("rowfit");
-			newInfoType.appendChild(newInfoTypeContent);
-			const newInfoDesc = document.createElement("td");
-			const newInfoDescContent = document.createTextNode(characters[charIndex].info[i][1]);
-			newInfoDesc.appendChild(newInfoDescContent);
-			newInfoRow.appendChild(newInfoType);
-			newInfoRow.appendChild(newInfoDesc);
-			infoTable.appendChild(newInfoRow);
+			document.getElementById("btn7").style.display = "";
+			document.getElementById("btn8").style.display = "";
+			outfitSel.classList.remove("single-item")
+		}
+	} else if (characters[charIndex].info[characters[charIndex].profileIndex][0] == "i") {
+		document.getElementById("profileSelector").style.display = "";
+		profilesTxt.innerHTML = `<img src="${characters[charIndex].info[characters[charIndex].profileIndex][1]}" width="200">`;
+		if (characters[charIndex].info.length == 1) {
+			document.getElementById("btn7").style.display = "none";
+			document.getElementById("btn8").style.display = "none";
+			outfitSel.classList.add("single-item")
+		} else {
+			document.getElementById("btn7").style.display = "";
+			document.getElementById("btn8").style.display = "";
+			outfitSel.classList.remove("single-item")
+		}
+	} else {
+		document.getElementById("profileSelector").style.display = "none";
+	}
+	if (document.getElementById("profileSelector").style.display == "") {
+		for (let i = 0; i < (characters[charIndex].info[characters[charIndex].profileIndex][2].length); i++) {
+			if (characters[charIndex].info[characters[charIndex].profileIndex][2][i][1] == "h") {
+				const newRow = document.createElement("tr");
+				const newHeading = document.createElement("td");
+				newHeading.colSpan = 2;
+				newHeading.classList.add("tableSeparator")
+				const newHeadingContent = document.createTextNode(characters[charIndex].info[characters[charIndex].profileIndex][2][i][0]);
+				newHeading.appendChild(newHeadingContent);
+				newRow.appendChild(newHeading);
+				infoTable.appendChild(newRow);
+			} else if (characters[charIndex].info[characters[charIndex].profileIndex][2][i][1] == "l") {
+				const tr = document.createElement("tr");
+				const th = document.createElement("th");
+				th.innerText = characters[charIndex].info[characters[charIndex].profileIndex][2][i][0];
+				tr.appendChild(th);
+				const td = document.createElement("td");
+				const list = document.createElement("ul");
+				for (let j = 0; j < characters[charIndex].info[characters[charIndex].profileIndex][2][i][2].length; j++) {
+					const listItem = document.createElement("li");
+					listItem.innerText = characters[charIndex].info[characters[charIndex].profileIndex][2][i][2][j];
+					list.appendChild(listItem);
+				}
+				td.appendChild(list);
+				tr.appendChild(td);
+				infoTable.appendChild(tr);
+			} else if (characters[charIndex].info[characters[charIndex].profileIndex][2][i][1] == "n") {
+				const tr = document.createElement("tr");
+				const td = document.createElement("td");
+				td.innerText = characters[charIndex].info[characters[charIndex].profileIndex][2][i][0];
+				td.colSpan = 2;
+				tr.appendChild(td);
+				infoTable.appendChild(tr);
+			} else if (characters[charIndex].info[characters[charIndex].profileIndex][2][i][1] == "c") {
+				const tr = document.createElement("tr");
+				const th = document.createElement("th");
+				th.innerText = characters[charIndex].info[characters[charIndex].profileIndex][2][i][0];
+				th.colSpan = 2;
+				th.style.textAlign = "center";
+				th.style.borderBottom = 0;
+				th.style.borderRight = "1px dotted";
+				tr.appendChild(th);
+				infoTable.appendChild(tr);
+			} else if (characters[charIndex].info[characters[charIndex].profileIndex][2][i][2] == "s") {
+				const newInfoRow = document.createElement("tr");
+				const newInfoType = document.createElement("th");
+				const newInfoTypeContent = document.createTextNode(characters[charIndex].info[characters[charIndex].profileIndex][2][i][0]);
+				newInfoType.classList.add("rowfit");
+				newInfoType.appendChild(newInfoTypeContent);
+				const newInfoDesc = document.createElement("td");
+				const newInfoSlider = document.createElement("div");
+				newInfoSlider.classList.add("slider");
+				const newSliderValue = (characters[charIndex].info[characters[charIndex].profileIndex][2][i][1] / (100/barLength));
+				for (let i = 0.5; i <= newSliderValue; i++) {
+					const newSliderBlock = document.createElement("block")
+					newSliderBlock.classList.add("block", "full");
+					newInfoSlider.appendChild(newSliderBlock);
+				}
+				for (let i = newInfoSlider.childElementCount; i < barLength; i++) {
+					const newSliderBlock = document.createElement("block")
+					newSliderBlock.classList.add("block");
+					newInfoSlider.appendChild(newSliderBlock);
+				}
+				if (showPercentage) { newInfoSlider.appendChild(document.createTextNode(percentageLeft + characters[charIndex].info[characters[charIndex].profileIndex][2][i][0] + "%" + percentageRight)); }
+				newInfoDesc.appendChild(newInfoSlider);
+				newInfoRow.appendChild(newInfoType);
+				newInfoRow.appendChild(newInfoDesc);
+				infoTable.appendChild(newInfoRow);
+			} else if (characters[charIndex].info[characters[charIndex].profileIndex][2][i][1] == "b") {
+				const newInfoRow = document.createElement("tr");
+				const newInfoDesc = document.createElement("td");
+				newInfoDesc.colSpan = 2;
+				const newInfoSlider = document.createElement("div");
+				newInfoSlider.classList.add("slider");
+				const newSliderValue = (characters[charIndex].info[characters[charIndex].profileIndex][2][i][0] / (100/barLength));
+				for (let i = 0.50; i <= newSliderValue; i++) {
+					const newSliderBlock = document.createElement("block")
+					newSliderBlock.classList.add("block", "full");
+					newInfoSlider.appendChild(newSliderBlock);
+				}
+				for (let i = newInfoSlider.childElementCount; i < barLength; i++) {
+					const newSliderBlock = document.createElement("block")
+					newSliderBlock.classList.add("block");
+					newInfoSlider.appendChild(newSliderBlock);
+				}
+				if (showPercentage) { newInfoSlider.appendChild(document.createTextNode(percentageLeft + characters[charIndex].info[characters[charIndex].profileIndex][2][i][0] + "%" + percentageRight)); }
+				newInfoDesc.appendChild(newInfoSlider);
+				newInfoRow.appendChild(newInfoDesc);
+				infoTable.appendChild(newInfoRow);
+			} else {
+				const newInfoRow = document.createElement("tr");
+				const newInfoType = document.createElement("th");
+				const newInfoTypeContent = document.createTextNode(characters[charIndex].info[characters[charIndex].profileIndex][2][i][0]);
+				newInfoType.classList.add("rowfit");
+				newInfoType.appendChild(newInfoTypeContent);
+				const newInfoDesc = document.createElement("td");
+				const newInfoDescContent = document.createTextNode(characters[charIndex].info[characters[charIndex].profileIndex][2][i][1]);
+				newInfoDesc.appendChild(newInfoDescContent);
+				newInfoRow.appendChild(newInfoType);
+				newInfoRow.appendChild(newInfoDesc);
+				infoTable.appendChild(newInfoRow);
+			}
+		}
+	} else {
+		for (let i = 0; i < (characters[charIndex].info.length); i++) {
+			if (characters[charIndex].info[i][1] == "h") {
+				const newRow = document.createElement("tr");
+				const newHeading = document.createElement("td");
+				newHeading.colSpan = 2;
+				newHeading.classList.add("tableSeparator")
+				const newHeadingContent = document.createTextNode(characters[charIndex].info[i][0]);
+				newHeading.appendChild(newHeadingContent);
+				newRow.appendChild(newHeading);
+				infoTable.appendChild(newRow);
+			} else if (characters[charIndex].info[i][1] == "l") {
+				const tr = document.createElement("tr");
+				const th = document.createElement("th");
+				th.innerText = characters[charIndex].info[i][0];
+				tr.appendChild(th);
+				const td = document.createElement("td");
+				const list = document.createElement("ul");
+				for (let j = 0; j < characters[charIndex].info[i][2].length; j++) {
+					const listItem = document.createElement("li");
+					listItem.innerText = characters[charIndex].info[i][2][j];
+					list.appendChild(listItem);
+				}
+				td.appendChild(list);
+				tr.appendChild(td);
+				infoTable.appendChild(tr);
+			} else if (characters[charIndex].info[i][1] == "n") {
+				const tr = document.createElement("tr");
+				const td = document.createElement("td");
+				td.innerText = characters[charIndex].info[i][0];
+				td.colSpan = 2;
+				tr.appendChild(td);
+				infoTable.appendChild(tr);
+			} else if (characters[charIndex].info[i][1] == "c") {
+				const tr = document.createElement("tr");
+				const th = document.createElement("th");
+				th.innerText = characters[charIndex].info[i][0];
+				th.colSpan = 2;
+				th.style.textAlign = "center";
+				th.style.borderBottom = 0;
+				th.style.borderRight = "1px dotted";
+				tr.appendChild(th);
+				infoTable.appendChild(tr);
+			} else if (characters[charIndex].info[i][2] == "s") {
+				const newInfoRow = document.createElement("tr");
+				const newInfoType = document.createElement("th");
+				const newInfoTypeContent = document.createTextNode(characters[charIndex].info[i][0]);
+				newInfoType.classList.add("rowfit");
+				newInfoType.appendChild(newInfoTypeContent);
+				const newInfoDesc = document.createElement("td");
+				const newInfoSlider = document.createElement("div");
+				newInfoSlider.classList.add("slider");
+				const newSliderValue = (characters[charIndex].info[i][1] / (100/barLength));
+				for (let i = 0.5; i <= newSliderValue; i++) {
+					const newSliderBlock = document.createElement("block")
+					newSliderBlock.classList.add("block", "full");
+					newInfoSlider.appendChild(newSliderBlock);
+				}
+				for (let i = newInfoSlider.childElementCount; i < barLength; i++) {
+					const newSliderBlock = document.createElement("block")
+					newSliderBlock.classList.add("block");
+					newInfoSlider.appendChild(newSliderBlock);
+				}
+				if (showPercentage) { newInfoSlider.appendChild(document.createTextNode(percentageLeft + characters[charIndex].info[i][0] + "%" + percentageRight)); }
+				newInfoDesc.appendChild(newInfoSlider);
+				newInfoRow.appendChild(newInfoType);
+				newInfoRow.appendChild(newInfoDesc);
+				infoTable.appendChild(newInfoRow);
+			} else if (characters[charIndex].info[i][1] == "b") {
+				const newInfoRow = document.createElement("tr");
+				const newInfoDesc = document.createElement("td");
+				newInfoDesc.colSpan = 2;
+				const newInfoSlider = document.createElement("div");
+				newInfoSlider.classList.add("slider");
+				const newSliderValue = (characters[charIndex].info[i][0] / (100/barLength));
+				for (let i = 0.50; i <= newSliderValue; i++) {
+					const newSliderBlock = document.createElement("block")
+					newSliderBlock.classList.add("block", "full");
+					newInfoSlider.appendChild(newSliderBlock);
+				}
+				for (let i = newInfoSlider.childElementCount; i < barLength; i++) {
+					const newSliderBlock = document.createElement("block")
+					newSliderBlock.classList.add("block");
+					newInfoSlider.appendChild(newSliderBlock);
+				}
+				if (showPercentage) { newInfoSlider.appendChild(document.createTextNode(percentageLeft + characters[charIndex].info[i][0] + "%" + percentageRight)); }
+				newInfoDesc.appendChild(newInfoSlider);
+				newInfoRow.appendChild(newInfoDesc);
+				infoTable.appendChild(newInfoRow);
+			} else {
+				const newInfoRow = document.createElement("tr");
+				const newInfoType = document.createElement("th");
+				const newInfoTypeContent = document.createTextNode(characters[charIndex].info[i][0]);
+				newInfoType.classList.add("rowfit");
+				newInfoType.appendChild(newInfoTypeContent);
+				const newInfoDesc = document.createElement("td");
+				const newInfoDescContent = document.createTextNode(characters[charIndex].info[i][1]);
+				newInfoDesc.appendChild(newInfoDescContent);
+				newInfoRow.appendChild(newInfoType);
+				newInfoRow.appendChild(newInfoDesc);
+				infoTable.appendChild(newInfoRow);
+			}
 		}
 	}
 
@@ -418,7 +552,7 @@ preloadEverything();
 spawnInThings(true);
 
 const createdUsingMessage = document.createElement("h6");
-createdUsingMessage.innerHTML = "<a href='https://github.com/imjustspirit/reftekplus'>Created using Reftek+ (0.6)</a>"
+createdUsingMessage.innerHTML = "<a href='https://github.com/imjustspirit/reftekplus'>Created using Reftek+ (0.7)</a>"
 dataSection.appendChild(createdUsingMessage)
 
 function updateImages() {
@@ -435,6 +569,11 @@ function updateImages() {
 	}
 	updateColorTable()
 }
+
+function updateData() {
+	spawnInThings(true);
+}
+
 function updateColorTable() {
 	colorTable.querySelectorAll(`#colorRow:not(.outfit-all):not(.outfit-${characters[charIndex].outfitIndex})`).forEach((curNode)=>{
 		curNode.style.display = "none"
@@ -506,6 +645,26 @@ function nextCharacter() {
 	console.log(characters[charIndex])
 	anglePic.animate(keyframesRight, options);
 	outfitPic.animate(keyframesRight, options);
+}
+
+function prevProfile() {
+	if (characters[charIndex].profileIndex == 0) {
+		characters[charIndex].profileIndex = characters[charIndex].info.length - 1;
+	} else {
+		characters[charIndex].profileIndex--;
+	}
+	updateData();
+	console.log(characters[charIndex].profileIndex);
+}
+
+function nextProfile() {
+	if (characters[charIndex].profileIndex >= characters[charIndex].info.length - 1) {
+		characters[charIndex].profileIndex = 0;
+	} else {
+		characters[charIndex].profileIndex++;
+	}
+	updateData();
+	console.log(characters[charIndex].profileIndex);
 }
 
 function copyColorToClipboard(colorIndex) {
