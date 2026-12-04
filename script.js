@@ -87,6 +87,11 @@ function preloadEverything() {
 				for (let j = 1; j < characters[c].angleToggles.length; j++) {
 					preload(`${(characters[c].angles[i][1]).split(/\.(?=[^.]*$)/)[0]}_${characters[c].angleToggles[j]}${(characters[charIndex].angles[characters[charIndex].angleIndex][1]).slice((characters[charIndex].angles[characters[charIndex].angleIndex][1]).lastIndexOf("."))}`);
 				}
+				try { // Preloads individual angle toggles
+					for (let j = 1; j < characters[c].angles[i][2].length; j++) {
+						preload(`${(characters[c].angles[i][1]).split(/\.(?=[^.]*$)/)[0]}_${characters[c].angles[i][2][j]}${(characters[charIndex].angles[characters[charIndex].angleIndex][1]).slice((characters[charIndex].angles[characters[charIndex].angleIndex][1]).lastIndexOf("."))}`);
+					}
+				} catch (e) {}
 			}
 			if (showOutfits) {
 				for (let i = 0; i < characters[c].outfits.length; i++) {
@@ -486,6 +491,35 @@ function spawnInThings(init) {
 		} else {
 			hideTxt.innerText = headers[3];
 		}
+	} else if (characters[charIndex].angleToggles.length == 1 && characters[charIndex].angleToggles[0] == "Individual") {
+		for (let i = 0; i < (characters[charIndex].angles[characters[charIndex].angleIndex][2].length); i++) {
+			const newToggle = document.createElement("input");
+			const newToggleLabel = document.createElement("label");
+			newToggle.setAttribute('type', 'radio');
+			newToggle.setAttribute('name', 'angle_toggles');
+			if (characters[charIndex].angles[characters[charIndex].angleIndex][2][i] == "") {
+				newToggle.id = "normal";
+			} else {
+				newToggle.id = characters[charIndex].angles[characters[charIndex].angleIndex][2][i];
+			}
+			newToggle.addEventListener('click', function() {
+				changeAngleToggle(i);
+			});
+			angleForm.appendChild(newToggle);
+			newToggleLabel.setAttribute('for', characters[charIndex].angles[characters[charIndex].angleIndex][2][i])
+			if (characters[charIndex].angles[characters[charIndex].angleIndex][2][i] == "") {
+				newToggleLabel.innerText = "none";
+			} else {
+				newToggleLabel.innerText = characters[charIndex].angles[characters[charIndex].angleIndex][2][i];
+			}
+			angleForm.appendChild(newToggleLabel);
+			angleForm.appendChild(document.createElement("br"))
+		}
+		if (headers[3] == "") {
+			hideTxt.style.display = "none";
+		} else {
+			hideTxt.innerText = headers[3];
+		}
 	} else {
 		hideTxt.style.display = "none";
 	}
@@ -552,7 +586,7 @@ preloadEverything();
 spawnInThings(true);
 
 const createdUsingMessage = document.createElement("h6");
-createdUsingMessage.innerHTML = "<a href='https://github.com/imjustspirit/reftekplus'>Created using Reftek+ (0.7)</a>"
+createdUsingMessage.innerHTML = "<a href='https://github.com/imjustspirit/reftekplus'>Created using Reftek+ (0.8)</a>"
 dataSection.appendChild(createdUsingMessage)
 
 function updateImages() {
@@ -560,7 +594,11 @@ function updateImages() {
 	if (characters[charIndex].angleToggleIndex == 0) {
 		anglePic.style.backgroundImage = `url(${characters[charIndex].angles[characters[charIndex].angleIndex][1]})`;
 	} else {
-		anglePic.style.backgroundImage = `url(${(characters[charIndex].angles[characters[charIndex].angleIndex][1]).split(/\.(?=[^.]*$)/)[0]}_${characters[charIndex].angleToggles[characters[charIndex].angleToggleIndex]}${(characters[charIndex].angles[characters[charIndex].angleIndex][1]).slice((characters[charIndex].angles[characters[charIndex].angleIndex][1]).lastIndexOf("."))})`;
+		if (characters[charIndex].angleToggles.length == 1 && characters[charIndex].angleToggles[0] == "Individual"){
+			anglePic.style.backgroundImage = `url(${(characters[charIndex].angles[characters[charIndex].angleIndex][1]).split(/\.(?=[^.]*$)/)[0]}_${characters[charIndex].angles[characters[charIndex].angleIndex][2][characters[charIndex].angleToggleIndex].replace(new RegExp(' ', 'g'), () => '')}${(characters[charIndex].angles[characters[charIndex].angleIndex][1]).slice((characters[charIndex].angles[characters[charIndex].angleIndex][1]).lastIndexOf("."))})`;
+		} else {
+			anglePic.style.backgroundImage = `url(${(characters[charIndex].angles[characters[charIndex].angleIndex][1]).split(/\.(?=[^.]*$)/)[0]}_${characters[charIndex].angleToggles[characters[charIndex].angleToggleIndex].replace(new RegExp(' ', 'g'), () => '')}${(characters[charIndex].angles[characters[charIndex].angleIndex][1]).slice((characters[charIndex].angles[characters[charIndex].angleIndex][1]).lastIndexOf("."))})`;
+		}
 	}
 	angleTxt.innerText = characters[charIndex].angles[characters[charIndex].angleIndex][0];
 	if (characters[charIndex].outfits.length > 0) {
@@ -571,6 +609,11 @@ function updateImages() {
 }
 
 function updateData() {
+	// This re-runs the main function.
+	// This is currently used to update info when switching profiles and update angle toggles when switching angles
+	// This is likely optimal but I also don't expect it to have that heavy of an impact
+	// Probably should still get it fixed and make actual updateData and updateToggles functions which are more optimal
+	// But I probably won't
 	spawnInThings(true);
 }
 
@@ -590,6 +633,7 @@ function prevAngle() {
 		characters[charIndex].angleIndex--;
 	}
 	anglePic.animate(keyframesLeft, options);
+	updateData();
 	updateImages();
 }
 
@@ -600,6 +644,7 @@ function nextAngle() {
 		characters[charIndex].angleIndex++;
 	}
 	anglePic.animate(keyframesRight, options);
+	updateData();
 	updateImages();
 }
 

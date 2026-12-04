@@ -21,23 +21,30 @@ const percentageRight = "]"; // Decoration right of percentage
 //     info:
 //     colors:
 
+// NOTE on angle toggles:
+// While you can have spaces in your angle toggles, please make sure the files don't.
+// e.g. "Final Sketch" > _FinalSketch
+
 // For title,                  title: ["t", "{titleText}"]
 // For no title,               title: ["n"]
 // For image titles,           title: ["i", "{imageURL}"]
 
 // For angles/outfits,         ["{imageTitle}", "{imageURL}"]
+// For angles with toggles,    ["{imageTitle}", "{imageURL}", [{angleToggles}]]
+// NOTE: If you want to set unique toggles per angle then >> angleToggle: ["Individual"]
 
 // For profiles,               ["p", "{profileTitle}", [{normalInfoBlocks}]]
 // For image profile covers,   ["i", "{imageURL}", [{normalInfoBlocks}]]
 // For headings,               ["{headingText}", "h"]
 // For unordered list,         ["{headingText}", "l" [{listValues}]]
 // For notes,                  ["{noteText}", "n"]
+// For centered notes,         ["{noteText}", "c"]
+// For percentage bars,        [{percentageNumber}, "b"],
+// For named percentage bars,  ["{headingText}", {percentage}, "s"],
+
 // For colors,                 ["{hexCode}", "{text}"]
 // For colors by outfit,       ["{hexCode}", "{text}", "{outfitTitle}"]
-// For colors by outfit array, ["{hexCode}", "{text}", ["{outfitTitle}", "{outfitTitle}"]]
-// For centered notes,         ["{noteText}", "c"]
-// For percentage bars,        [{percentage}, "b"],
-// For named percentage bars,  ["{headingText}", {percentage}, "s"],
+// For colors by outfit array, ["{hexCode}", "{text}", [{outfitTitles}]]
 
 const characters = [
 	// Add characters here
