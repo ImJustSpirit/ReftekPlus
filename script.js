@@ -81,6 +81,7 @@ function preloadEverything() {
 				images[i].src = preload.arguments[i];
 			}
 		}
+		preload(noImageImage)
 		for (let c = 0; c < characters.length; c++) {
 			for (let i = 0; i < characters[c].angles.length; i++) {
 				preload(characters[c].angles[i][1]);
@@ -586,7 +587,7 @@ preloadEverything();
 spawnInThings(true);
 
 const createdUsingMessage = document.createElement("h6");
-createdUsingMessage.innerHTML = "<a href='https://github.com/imjustspirit/reftekplus'>Created using Reftek+ (0.8)</a>"
+createdUsingMessage.innerHTML = "<a href='https://github.com/imjustspirit/reftekplus'>Created using Reftek+ (0.9)</a>"
 dataSection.appendChild(createdUsingMessage)
 
 function updateImages() {
@@ -600,9 +601,13 @@ function updateImages() {
 			anglePic.style.backgroundImage = `url(${(characters[charIndex].angles[characters[charIndex].angleIndex][1]).split(/\.(?=[^.]*$)/)[0]}_${characters[charIndex].angleToggles[characters[charIndex].angleToggleIndex].replace(new RegExp(' ', 'g'), () => '')}${(characters[charIndex].angles[characters[charIndex].angleIndex][1]).slice((characters[charIndex].angles[characters[charIndex].angleIndex][1]).lastIndexOf("."))})`;
 		}
 	}
+	fetch(anglePic.style.backgroundImage.slice(5,anglePic.style.backgroundImage.length-2))
+		.then ((response) => { if (!response.ok) { anglePic.style.backgroundImage = 'url('+noImageImage+')' }})
 	angleTxt.innerText = characters[charIndex].angles[characters[charIndex].angleIndex][0];
 	if (characters[charIndex].outfits.length > 0) {
 		outfitPic.style.backgroundImage = `url(${characters[charIndex].outfits[characters[charIndex].outfitIndex][1]})`;
+		fetch(outfitPic.style.backgroundImage.slice(5,outfitPic.style.backgroundImage.length-2))
+			.then ((response) => { if (!response.ok) { outfitPic.style.backgroundImage = 'url('+noImageImage+')' }})
 		outfitTxt.innerText = characters[charIndex].outfits[characters[charIndex].outfitIndex][0];
 	}
 	updateColorTable()

@@ -8,6 +8,9 @@ const headers = [
     "Hide"
 ]
 
+// Set this if you want an image to appear if one can't be found.
+const noImageImage = "images/placeholder.png";
+
 const barLength = 25;        // Sets how many squares long any percentage bars are.
 const showPercentage = true; // If percentage is shown
 const percentageLeft = "[";  // Decoration left of percentage
