@@ -54,19 +54,19 @@ const characters = [
     {
         title: ["t", "Example Character"],
         angles: [
-            ["Front", "/images/front.png"],
-            ["Side", "/images/side.png"],
-            ["Back", "/images/back.png"],
-            ["Totally working second side profile", "/images/totallyRealSideProfile.png"],
+            ["Front", "images/front.png"],
+            ["Side", "images/side.png"],
+            ["Back", "images/back.png"],
+            ["Totally working second side profile", "images/totallyRealSideProfile.png"],
         ],
         angleToggles: [
             "Red",
             "Green"
         ],
         outfits: [
-            ["Red Square Fit", "/images/redFit.png"],
-            ["Green Square Fit", "/images/greenFit.png"],
-            ["Blue Square Fit", "/images/blueFit.png"]
+            ["Red Square Fit", "images/redFit.png"],
+            ["Green Square Fit", "images/greenFit.png"],
+            ["Blue Square Fit", "images/blueFit.png"]
         ],
         info: [
             ["p", "Red", [
