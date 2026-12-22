@@ -9,7 +9,7 @@ const headers = [
 ]
 
 // Set this if you want an image to appear if one can't be found.
-const noImageImage = "images/placeholder.png";
+const noImageImage = "images/help.png";
 
 const barLength = 25;        // Sets how many squares long any percentage bars are.
 const showPercentage = true; // If percentage is shown
@@ -42,8 +42,8 @@ const percentageRight = "]"; // Decoration right of percentage
 // For unordered list,         ["{headingText}", "l" [{listValues}]]
 // For notes,                  ["{noteText}", "n"]
 // For centered notes,         ["{noteText}", "c"]
-// For percentage bars,        [{percentageNumber}, "b"],
-// For named percentage bars,  ["{headingText}", {percentage}, "s"],
+// For percentage bars,        [{percentageNumber}, "b"]
+// For named percentage bars,  ["{headingText}", {percentage}, "s"]
 
 // For colors,                 ["{hexCode}", "{text}"]
 // For colors by outfit,       ["{hexCode}", "{text}", "{outfitTitle}"]
@@ -51,6 +51,47 @@ const percentageRight = "]"; // Decoration right of percentage
 
 const characters = [
 	// Add characters here
+    {
+        title: ["t", "Example Character"],
+        angles: [
+            ["Front", "/images/front.png"],
+            ["Side", "/images/side.png"],
+            ["Back", "/images/back.png"],
+            ["Totally working second side profile", "/images/totallyRealSideProfile.png"],
+        ],
+        angleToggles: [
+            "Red",
+            "Green"
+        ],
+        outfits: [
+            ["Red Square Fit", "/images/redFit.png"],
+            ["Green Square Fit", "/images/greenFit.png"],
+            ["Blue Square Fit", "/images/blueFit.png"]
+        ],
+        info: [
+            ["p", "Red", [
+                ["Them when red", "h"],
+                ["Favourite Colours", "l", [
+                    "Red", "Crimson", "Ruby", "Mars?"
+                ]],
+                ["Please note:", "mmm red..."],
+                ["Okay this is an actual note", "n"],
+                ["but what if we made this fancy. Javis, how fancy is this?", "c"],
+                [97, "b"],
+                ["Redness", 100, "s"]
+            ]], 
+            ["p", "Secret second profile", [
+                ["I don't really have anything to hide...", "c"]
+            ]], 
+        ],
+        colors: [
+            ["000000", "BLACK"],
+            ["FF0000", "RED", "Red Square Fit"],
+            ["00FF00", "GREEN", "Green Square Fit"],
+            ["0000FF", "BLUE", "Blue Square Fit"],
+            ["FFFFFF", "WHITE"],
+        ]
+    }
 ]
 
 // ANIMATIONS
