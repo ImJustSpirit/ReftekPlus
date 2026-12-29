@@ -61,7 +61,7 @@ const characters = [
         ],
         angleToggles: [
             "Red",
-            "Green"
+            "green"
         ],
         outfits: [
             ["Red Square Fit", "images/redFit.png"],
